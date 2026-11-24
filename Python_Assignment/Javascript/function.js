@@ -165,24 +165,27 @@ Answer:2
 Question:3 
 // Write a function getFullName(firstName, lastName) that returns the full name. Call it with "Rohit" and "Sharma" and print the result.
 Answer:3 
-function getFullName(firstName , lastName){
-    return firstName+ " "+lastName
+// function getFullName(firstName , lastName){
+//     return firstName+ " "+lastName
+// }
+// console.log(getFullName(Rohit,sharma))
+
+
+
+
+
+//  Why Use Functions? // **********************
+
+Question:1 
+// You need to calculate the total marks of three subjects for 4 different students. Write a function getTotal(m1, m2, m3) and call it four times with different marks instead of repeating the addition code.
+
+Answer:1 
+
+function getTotal(m1 , m2 , m3){
+    let total = m1 + m2 + m3
+    console.log(total)
 }
-console.log(getFullName(Rohit))
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+getTotal()
 
 
 

@@ -562,7 +562,320 @@ Question:7
 //     [4, 5, 6],
 //     [7, 8, 9]
 // ];
-// Print only the main diagonal elements (1, 5, 9).
+// // Print only the main diagonal elements (1, 5, 9).
+
+// for(var i = 0; i<matrix.length;i++){
+//     for (var j = 0; j<matrix[i].length;j++){
+//         if(i==j){
+//             console.log(matrix[i][j])
+
+//         }
+
+//     }
+
+// }
+
+
+// # 15. Multiple Choice Questions
+Question:1 
+// What will be the output of the following code?
+
+// const arr = [5, 10, 15, 20];
+// console.log(arr[arr.length - 1]);
+
+Answer:1 
+// 20 
+
+Question:2 
+// Which of the following correctly adds an element at the beginning of an array?
+// const arr = [10, 20, 30];
+Answer:2 
+// arr.unshift(5)
+
+Question:3 
+// What does the following code print?
+
+// const fruits = ["Apple", "Banana", "Mango"];
+// console.log(fruits.indexOf("Orange"));
+Answer:3 
+// -1
+
+
+Question:4 
+//  Which statement about JavaScript arrays is true?
+// a) Arrays can only store numbers
+// b) Arrays are always sorted
+// c) Arrays can store mixed data types
+// d) Array indexes start from 1
+
+Answer:4 
+// (c)
+
+Question:5 
+// What is the output of this code?
+
+// let nums = [1, 2, 3];
+// nums.pop();
+// nums.push(4);
+// console.log(nums);
+
+Answer:5 
+// [2,3,4]
+
+Question:6 
+//  In the following 2D array, what does matrix[2][1] return?
+
+// const matrix = [
+//     [10, 20],
+//     [30, 40],
+//     [50, 60]
+// ];
+Answer:6 
+// 60
+
+Question:7 
+//  What will be printed?
+
+// const data = [10, "Hello", false];
+// console.log(typeof data[1]);
+// a) number
+// b) string
+// c) boolean
+// d) object
+Answer:7 
+// (b)
+
+
+// #16-A Mini Assignment 1: Shopping Cart Calculator
+// Given Input:
+
+// const cart = [
+//     ["Laptop", 45000, 1],
+//     ["Mouse", 800, 2],
+//     ["Keyboard", 1500, 1],
+//     ["Headphones", 2500, 1]
+// ];
+// var grandTotal=0
+// for(var i = 0;i<cart.length-1;i++){
+//     let item = cart[i][0];
+//     let price = cart[i][1];
+//     let quietity = cart[i][2];
+//     let totalPrice = price*quietity
+//     grandTotal += price
+//     console.log("Product : ",item)
+//     console.log("Price : ",price)
+//     console.log("Quantity : ",quietity)
+//     console.log("Item Total : ", totalPrice)
+//     console.log(".............................................")
+
+// }
+
+// console.log("Grand Total:",grandTotal)
+// if (grandTotal>50000){
+//     var finalTotal = grandTotal- (grandTotal*10)/100
+//     console.log("Final payable : ",finalTotal)
+// }else{
+//     console.log("No discount : ",grandTotal)
+// }
+
+
+
+// #16-B Mini Assignment 2: Classroom Attendance Tracker
+
+// Given Input:
+
+// const attendante = [
+//         ["Jenil", ["P", "P", "A", "P", "P"]],
+//         ["Mahir", ["P", "A", "P", "P", "A"]],
+//         ["Yashvi", ["P", "P", "P", "P", "P"]],
+//         ["Arjun", ["A", "A", "P", "P", "A"]]
+// ]
+// let highest = 0;
+
+// for(var i = 0; i<=attendante.length-1;i++){
+
+//     var sum = 0;
+//     let studentName = attendante[i][0];
+//     for (var j =0; j<=attendante[i][1].length-1;j++){
+//         if (attendante[i][1][j]=="P"){
+//             sum +=1
+//         }
+        
+//     }
+//     let persent = sum
+//     let absent = 5-sum
+//     let presentageofAttendence = (sum/5)*100
+//     if (highest < sum){
+//         highest=sum
+//         var name = studentName
+        
+//     }
+
+//     console.log("Student name:",studentName)
+//     console.log("Persent:",persent)
+//     console.log("Absent:",absent)
+//     console.log("Persentage of Attendence:",presentageofAttendence)
+//     if (presentageofAttendence>75){
+//         console.log("status:Good")
+//     }else{
+//         console.log("status:Low Attendence")
+//     }
+    
+//     console.log("......................................................")
+
+// }
+// console.log("Highest attendence:",highest,name)
+
+
+
+// #16-C Mini Assignment 3: Movie Rating Analyzer
+// Given Input:
+// const movies = [
+//     ["Inception", [9, 8, 9, 10, 8]],
+//     ["Avatar", [7, 8, 7, 6, 8]],
+//     ["Interstellar", [10, 9, 9, 10, 9]],
+//     ["Joker", [8, 7, 8, 9, 8]]
+// ];
+// Tasks:
+
+// For each movie, calculate the average rating.
+// Print in this format:
+// Movie: Inception
+// Ratings: 9 8 9 10 8
+// Average Rating: 8.8
+// Verdict: Excellent
+// Verdict rules:
+// Average ≥ 9 → Excellent
+// Average ≥ 7 and < 9 → Good
+// Average < 7 → Average
+// Bonus: Find and print the movie with the highest average rating.
+
+// for(var i = 0; i<movies.length-1;i++){
+//     let movieName = movies[i][0];
+//     var bag = ""
+//     var sum = 0
+//     for (var j = 0; j<=movies[i][1].length-1;j++){
+//         bag += movies[i][1][j]+" "
+//         sum += movies[i][1][j]
+//     }
+//     let avg = sum/movies[i][1].length
+//     console.log("Movie : ",movieName)
+//     console.log("Rating : ", bag)
+//     console.log("Average Rating : ", sum/movies[i][1].length)
+//     if (avg>=9){
+//         console.log("Verdict : Excellent")
+        
+//     } else if (9>avg>=7){
+//         console.log("Verdict : Good")
+        
+//     }else{
+//         console.log("Verdict : Average")
+//     }
+
+//     console.log("........................................")
+    
+// }
+
+
+// #16-D Mini Assignment 4: Temperature of the Week
+// Given Input:
+
+const temperatures = [
+    ["Monday", 32],
+    ["Tuesday", 35],
+    ["Wednesday", 30],
+    ["Thursday", 28],
+    ["Friday", 33],
+    ["Saturday", 36],
+    ["Sunday", 31]
+];
+// Tasks:
+
+// Print the temperature of each day.
+// Find and print:
+// Highest temperature + day
+// Lowest temperature + day
+// Average temperature of the week
+// Print a warning if any day has temperature ≥ 35:
+// Heat Alert on <Day>
+var highest = 0;
+var lowest = 1000;
+for(var i = 0; i<=temperatures.length-1;i++){
+    let day = temperatures[i][0];
+    let temperature = temperatures[i][1];
+    if(highest< temperatures[i][1]){
+        highest= temperatures[i][1]
+    }
+    if(lowest>temperatures[i][1]){
+        lowest = temperatures[i][1]
+    }
+    console.log("Day : ", day);
+    console.log("Temperature : ",temperature);
+    console.log(".............................................")
+
+
+}
+console.log("Highest temperature : ", highest)
+console.log("Lowest temperature : ",lowest)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

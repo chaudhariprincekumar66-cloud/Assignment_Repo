@@ -160,12 +160,14 @@ Question:6
 
 
 Answer:6
+# import re 
+
 # while True: 
-#     import re 
 #     email = input("Enter emailaddress:").strip()
 
 #     if re.fullmatch(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",email):
 #         print("Email format looks valid")
+#         break
 #     else:
 #         print("Invalid email format")
 
@@ -291,6 +293,175 @@ Answer:10
 # else:
 #     print("Transfer cancelled")
 
+Question:14
+# A customer enters an address for an online order.
+
+# Requirements:
+
+# The address must not be empty or contain only spaces.
+# Remove spaces from the beginning and end.
+# The final address must contain at least 10 characters.
+# Ask again until the address is valid.
+# Sample Output:
+
+# Enter delivery address:    
+# Address cannot be empty.
+# Enter delivery address: 12 Main
+# Address must contain at least 10 characters.
+# Enter delivery address: 12 Main Street
+# Address accepted: 12 Main Street
+Answer:11
+# while True:
+#     try:
+#         address = input("Enter your address:").strip()
+#         if address== "" and (address.find("@") or address.isspace()):
+#             print("Accepted")
+#         else:
+#             print("empty string not valid")
+#     except ValueError:
+#         print("invalid address")
 
 
+
+Question:12 
+# i = 0
+# while i<3:
+#     import re
+#     coupon_code = input("Enter coupon code:")
+#     if re.fullmatch(r"[A-Z]{3}[0-9]{4}",coupon_code):
+#         print("Coupen format accepted")
+#         break
+#     else:
+#         print("Invalid coupen code")
+#     i+=1
+
+# else:
+#     print("Coupen entry cancelled")
+
+
+
+# Question:13 
+# while True:
+#     name = input("Enter your name:")
+#     if name=="" and not name.isalpha():
+#         print("invalid name")
+#         continue
+#     while True:
+#         try:
+#             age = int(input("Enter your age:"))
+#             if  age<5 or age>100:
+#                 print("Invalid age")
+#                 continue
+#             break
+#         except ValueError:
+#             print("format wrong")
+#     while True:
+#         try:
+#             duration = int(input("Enter duration:"))
+#             if duration<1 or duration>12:
+#                 print("invalid duration")
+#                 continue
+#             break
+#         except ValueError:
+#             print("format wrong")
+#     print(f"Library membership created {name}")
+#     print("Age:",age)
+#     print("duration:",duration)
+#     break
+    
+
+# while True:
+#     name = input("Enter your name:")
+#     if name!="" and name.isalpha():
+#         # print("Your name is ",name)
+#         break
+#     else:
+#         continue
+
+# while True:
+#     import re
+#     email = input("Enter your email address:")
+#     if re.fullmatch(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",email):
+#         # print("Your email address",email)
+#         break
+#     else:
+#         continue
+
+# while True:
+#     import re
+#     mobile_no = input("Enter your mobile number")
+#     if re.fullmatch(r"[6-9][0-9]{9}",mobile_no):
+#         print("Application submitted successfully.")
+#         break
+#     else:
+#         continue
+
+
+# while True:
+#     name = input("ENter your name:").strip()
+#     if name!="" and name.isalpha():
+#         break
+#     else:
+#         continue
+
+# while True:
+#     try:
+        
+#         quantity = int(input("Enter quantity:"))
+#         if 1<=quantity<=20:
+#             break
+#         else:
+#             print("Quantity must be between 1 and 20.")
+
+#             continue
+
+#     except ValueError:
+#         print("invalid quatity")
+#         continue
+
+# while True:
+#     try:
+#         amount = float(input("Enter amount:"))
+#         if 0<amount<100000:
+#             print("Checkout details accepted.")
+#             break
+#         else:
+#             print("amount must be between 0 and 100000")
+#             continue
+#     except ValueError:
+#         print("invalid amount")
+#         continue
+
+
+
+
+
+# number guessing game
+import random
+secret_number=random.randint(1,100)
+attempt=1
+print("==========welcome to number guessing game.=============")
+print("guess the number from 1 to 100 in 7 attempt")
+print("========================================================")
+
+while attempt<=7:
+    try:
+        num=int(input("Enter your guess number: "))
+        if num<1 and num>100:
+            print("Invalid input range!")
+            continue
+        if num>secret_number:
+            print(f"You entre high number, plz try with small number! and you have {7-attempt} attempt remaining")
+            attempt+=1
+        elif num<secret_number:
+            print(f"You enter low number, plz try with bigger number! and you have {7-attempt} attempt remaining")
+            attempt+=1
+        else:
+            print(f"wow.... you successfully guess the number and number is {secret_number}")
+            break
+    except ValueError:
+        print("Please enter valid integer!")
+    
+if attempt==8:
+    print(f"You loss the game, you have 0 attempt remaining, and secret number was {secret_number}")
 

@@ -812,6 +812,9 @@ for(var i = 0; i<=temperatures.length-1;i++){
     console.log("Day : ", day);
     console.log("Temperature : ",temperature);
     console.log(".............................................")
+    if (temperature>35){
+        console.log("Heat Alert on <Day>")
+    }
 
 
 }

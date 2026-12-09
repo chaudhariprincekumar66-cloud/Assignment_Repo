@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            background-color: orange;
+        }
+        .btn1 {
+            height: 60px;
+            width: 60px;
+            border: solid black 1;
+        }
+        .main{
+            height: 500px;
+            width: 500px;
+            position: absolute;
+            top: 35%;
+            left: 35%;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            align-items: center;
+        }
+        .main1{
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+
+        }
+        .btn{
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+
+
+        }
+        .main2{
+            display: flex;
+            gap: 30px;
+        }
+        #x{
+            padding: 10px;
+            background-color: rgb(173, 121, 25);
+        }
+        #o{
+            padding: 10px;
+            background-color: rgb(173, 121, 25);
+        }
+        #reset{
+            padding: 10px;
+            background-color: rgb(173, 121, 25);
+
+        }
+        #result{
+            font-size: 20px;
+            font-weight: bold;
+            color: red;
+            
+        }
+
+
+
+    </style>
+    <script src="Tic_Tac_To.js" defer></script>
+</head>
+
+
+<body>
+    <div class="main">
+        <p id="result"></p>
+        <div class="main1">
+
+            <div class="btn">
+                <button class="btn1"></button>
+                <button class="btn1"></button>
+                <button class="btn1"></button>
+            </div>
+            <div class="btn">
+                <button class="btn1"></button>
+                <button class="btn1"></button>
+                <button class="btn1"></button>
+            </div>
+            <div class="btn">
+                <button class="btn1"></button>
+                <button class="btn1"></button>
+                <button class="btn1"></button>
+            </div>
+        </div>
+
+        <div class="main2">
+            <button id="x">start with x</button>
+            <button id="o">start with o</button>
+            <button id="reset">reset</button>
+        </div>
+
+    </div>
+</body>
+
+</html>

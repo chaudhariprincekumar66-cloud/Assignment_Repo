@@ -382,46 +382,21 @@ Question:6
 # Check Whether a Number Is a Prime Number
 # Write a recursive function that accepts an integer greater than 1 and checks whether it is prime. Use recursion to test possible divisors. Do not use loops.
 Answer:6 
+def is_prime(n, divisor=2):
+  if divisor*divisor > n:
+    return True
+
+
+  if n % divisor == 0:
+    return False
+
+
+  return is_prime(n, divisor + 1)
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+print(is_prime(29)) 
+print(is_prime(15))  
 
 
 

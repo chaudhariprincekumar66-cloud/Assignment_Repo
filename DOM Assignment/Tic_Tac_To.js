@@ -3,7 +3,19 @@ let b = document.getElementById("result")
 let c = document.getElementById("x")
 let d = document.getElementById("o")
 let e = document.getElementById("reset")
-// let isX = ""
+let isX = ""
+    e.addEventListener("click",reset)
+    function reset(){
+        
+       for(let i =0; i<a.length; i++){
+        a[i].innerHTML = ""
+        b.innerHTML = ""
+        a[i].style.backgroundColor = "brown";
+        isX = ""
+        count = true
+        
+       }}
+
 c.addEventListener("click",startX)
 function startX(){
     isX = false
@@ -13,16 +25,8 @@ function startO(){
     isX = true
 
 }
-    e.addEventListener("click",reset)
-    function reset(){
-       for(let i =0; i<a.length; i++){
-        a[i].innerHTML = ""
-        b.innerHTML = ""
-        a[i].style.backgroundColor = "brown"
-        isX = ""
-       }
 
-}
+
 
 
 
@@ -34,15 +38,16 @@ for(let i = 0; i<a.length; i++){
         a[i].style.backgroundColor = "brown"
 
         function clickfunc(){
-                if(a[i].innerHTML != "" ){
+                if(a[i].innerHTML != "" || !count ){
 
 
                     return
-                }else if (!count){
-                    // b.innerHTML = `${text[0]} winner`
-                    return
-                    
                 }
+                // else if (!count){
+                //     // b.innerHTML = `${text[0]} winner`
+                //     return
+                    
+                // }
                 
                 if(isX==true){
                     a[i].innerHTML = "O";

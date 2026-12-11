@@ -31,7 +31,6 @@ function startO(){
 
 
 let count = true;
-// let isX = true;
 for(let i = 0; i<a.length; i++){
     
         a[i].addEventListener("click",clickfunc)

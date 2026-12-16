@@ -1,0 +1,60 @@
+let form = document.getElementById("form")
+let input = document.getElementById("todo")
+let cont = document.getElementById("un")
+
+form.addEventListener("submit",function(e){
+    e.preventDefault()
+    let li = document.createElement("li")
+    li.innerHTML = `<p>${input.value}</p>
+    <button class = "remove">remove</button>`
+    
+
+
+    cont.append(li)
+
+})
+
+let rub = document.getElementsByClassName("remove")
+for(let i = 0; i<=rub.length;i++){
+    rub.addEventListener("click",function(){
+        console.log("p")
+        rub[i].remove
+        
+    
+    })
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

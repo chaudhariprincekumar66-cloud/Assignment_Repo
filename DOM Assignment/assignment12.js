@@ -7,22 +7,30 @@ form.addEventListener("submit",function(e){
     let li = document.createElement("li")
     li.innerHTML = `<p>${input.value}</p>
     <button class = "remove">remove</button>`
-    
+
+    let rub = document.getElementsByClassName("remove")
+    let lis = document.getElementsByTagName("li")
 
 
+console.log(rub)
     cont.append(li)
-
-})
-
-let rub = document.getElementsByClassName("remove")
-for(let i = 0; i<=rub.length;i++){
-    rub.addEventListener("click",function(){
-        console.log("p")
-        rub[i].remove
+    for(let i = 0; i<rub.length;i++){
+    rub[i].addEventListener("click",function(){
+        console.log(rub)
+        lis[i].remove()
         
     
     })
 }
+
+})
+// let rub = document.getElementsByClassName("remove")
+// if(rub.length>0){
+
+// console.log(rub)
+
+// }
+
 
 
 

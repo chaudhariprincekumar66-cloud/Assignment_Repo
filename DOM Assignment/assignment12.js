@@ -24,12 +24,6 @@ console.log(rub)
 }
 
 })
-// let rub = document.getElementsByClassName("remove")
-// if(rub.length>0){
-
-// console.log(rub)
-
-// }
 
 
 

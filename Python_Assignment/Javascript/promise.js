@@ -233,45 +233,90 @@ Question:1
 // Promise.all(p1, p2).then(console.log);
 
 
+Question:2
+// Create three Promises that resolve after 1s, 2s and 3s with values "One", "Two" and "Three". Use Promise.all to log all three values together only when every Promise has succeeded.
 
-// const p1 = new Promise(resolve => setTimeout(() => resolve("A"), 2000));
-// const p2 = new Promise(resolve => setTimeout(() => resolve("B"), 2000));
-// const p3 = new Promise((reject,resolve) => setTimeout(() => resolve("C"), 1500));
-
-
-// Promise.race([p1, p2, p3])
-//   .then(results => console.log(results))   // ["A", "B", "C"] after ~2 seconds
-//   .catch(err => console.log("One failed:", err));
-
-
-
-// const fail1 = Promise.reject("Error 1");
-// const success = new Promise(resolve => setTimeout(() => resolve("I won!"), 2000));
-// const fail2 = Promise.reject("Error 2");
-// const success2 = new Promise(resolve =>{
-//     setTimeout(() => {
-//         console.log("Hello you are winner")
-        
-//     }, 1000);
+Answer:2 
+// const p1 = new Promise((res,rej)=>{
+//     setTimeout(()=>{
+//         res("One")
+//     },1000)
+// })
+// const p2 = new Promise((res,rej)=>{
+//     setTimeout(()=>{
+//         res("Two")
+//     },2000)
+// })
+// const p3 = new Promise((res,rej)=>{
+//     setTimeout(()=>{
+//         res("Three")
+//     },3000)
 // })
 
-// Promise.any([fail1, success, fail2])
-//   .then(result => console.log(result))     // "I won!"
-//   .catch(err => console.log("All failed"));
+// Promise.all([p1,p2,p3])
+// .then((result)=>{console.log(result)})
+// .catch((err)=>{console.log(err)
+// })
 
 
-const p1 = Promise.resolve("Success");
-const p2 = Promise.reject("Failed");
-const p3 = Promise.resolve("Also success");
+Question:3
+// Create two Promises: one resolves after 800ms with "Fast", the other resolves after 2000ms with "Slow". Use Promise.race so that only the value of the faster Promise is printed.
 
-Promise.all([p1, p2, p3])
-  .then(results => console.log(results));
+Answer:3
+// p1 = new Promise((res,rej)=>{
+//     setTimeout(()=>{
+//         res("Fast")
+//     },800)
+// })
+// p2 = new Promise((res,rej)=>{
+//     setTimeout(()=>{
+//         res("slow")
+//     },1000)
+// })
+// Promise.race([p1,p2])
+// .then((result)=>{
+//     console.log(result)
+// })
+// .catch((err)=>{
+//     console.log(err)
+// })
 
-/* Output:
-[
-  { status: "fulfilled", value: "Success" },
-  { status: "rejected", reason: "Failed" },
-  { status: "fulfilled", value: "Also success" }
-]
-*/
+
+Question:4
+// Create three Promises: the first two reject immediately with different error messages, and the third resolves after 1 second with "Success". Use Promise.any to print the successful value.
+
+Answer:4 
+// const p1 = new Promise((res,rej)=>{rej("Oops! process has a bug")})
+// const p2 = new Promise((res,rej)=>{rej("Oops! process is second bug")})
+// const p3 = new Promise((res,rej)=>{res("Hello everyone")})
+
+// Promise.any([p1,p2,p3])
+// .then((result)=>{console.log(result)})
+// .catch((err)=>{console.log(err)})
+
+Question:5
+// Create one Promise that resolves with "Data" and another that rejects with "Error". Use Promise.allSettled and log the full result array that shows the status of both.
+// const p1 = new Promise((res,rej)=>{res("Data")})
+// const p2 = new Promise((res,rej)=>{rej("Oops! process is second bug")})
+// Promise.allSettled([p1,p2])
+// .then((result)=>{
+//     console.log(result)
+// })
+// .catch((err)=>{
+//     console.log(err)
+// })
+
+
+Question:6
+// Create a rejected Promise using Promise.reject with the reason "Something went wrong" and handle it with .catch() to print only the reason.
+
+// const promise1 = Promise.reject("Something went to wrong")
+// .catch((err)=>{
+//     console.log(err)
+// })
+
+
+
+
+
 
